@@ -39,6 +39,13 @@
       "effortLevel": "high"
     }
   },
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-and-agents-md"
+      }
+    }
+  },
   "timeFormat": "24-hour",
   "editorMode": "normal",
   "verbose": false,
