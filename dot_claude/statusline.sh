@@ -48,10 +48,12 @@ C_EMPTY=$'\033[38;2;75;85;99m'
 SEP="${C_DIM} │ ${RESET}"
 
 # Generate usage progress bar
-# usage_bar <label> <percentage>
+# usage_bar <label> <percentage> [remaining]
+# With "remaining", the percentage is treated as what is left (low = warning)
 usage_bar() {
   local label="$1"
   local pct="$2"
+  local mode="$3"
 
   if [[ ! "$pct" =~ ^[0-9]+$ ]]; then
     printf '%s' "${C_DIM}${label} --${RESET}"
@@ -66,7 +68,13 @@ usage_bar() {
 
   local color="$C_GREEN"
 
-  if ((pct >= 80)); then
+  if [[ "$mode" == "remaining" ]]; then
+    if ((pct <= 20)); then
+      color="$C_RED"
+    elif ((pct <= 50)); then
+      color="$C_YELLOW"
+    fi
+  elif ((pct >= 80)); then
     color="$C_RED"
   elif ((pct >= 50)); then
     color="$C_YELLOW"
@@ -112,13 +120,14 @@ parsed=$(printf '%s' "$input" | jq -r '
         (.model.display_name // ""),
         (.effort.level // ""),
         (.workspace.current_dir // .cwd // ""),
+        (.context_window.remaining_percentage | percentage),
         (.rate_limits.five_hour.used_percentage | percentage),
         (.rate_limits.seven_day.used_percentage | percentage)
     ] | join("\u001f")
 ' 2>/dev/null) || exit 0
 
 IFS=$'\x1f' read -r \
-  model effort cwd rate5 rate7 <<<"$parsed"
+  model effort cwd ctx_left rate5 rate7 <<<"$parsed"
 
 # ─────────────────────────────────────────────
 # Model & Effort
@@ -212,9 +221,10 @@ if [[ -n "$cwd" ]]; then
 fi
 
 # ─────────────────────────────────────────────
-# Rate Limits
+# Context & Rate Limits
 # ─────────────────────────────────────────────
 
+ctx_part=$(usage_bar "ctx" "$ctx_left" remaining)
 rate5_part=$(usage_bar "5h" "$rate5")
 rate7_part=$(usage_bar "7d" "$rate7")
 
@@ -239,6 +249,7 @@ add "$model_part"
 add "$git_part"
 add "$jj_part"
 add "$path_part"
+add "$ctx_part"
 add "$rate5_part"
 add "$rate7_part"
 
