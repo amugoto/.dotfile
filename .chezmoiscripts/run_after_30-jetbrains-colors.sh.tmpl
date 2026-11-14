@@ -1,0 +1,20 @@
+#!/bin/bash
+
+set -euo pipefail
+
+readonly JETBRAINS_DIR="$HOME/Library/Application Support/JetBrains"
+readonly SCHEME_SRC={{ joinPath .chezmoi.sourceDir ".jetbrains" "Github - Dark Dimmed Classic.icls" | quote }}
+readonly SCHEME_NAME="_@user_Github - Dark Dimmed Classic.icls"
+
+# IDE 버전별 설정 폴더 중 가장 최신 버전에만 에디터 색상 스킴을 배포한다.
+latest="$(find "$JETBRAINS_DIR" -maxdepth 1 -type d -name 'IntelliJIdea*' 2>/dev/null | sort -V | tail -n 1)"
+
+if [[ -z "$latest" ]]; then
+  exit 0
+fi
+
+mkdir -p "$latest/colors"
+
+if ! cmp -s "$SCHEME_SRC" "$latest/colors/$SCHEME_NAME"; then
+  cp "$SCHEME_SRC" "$latest/colors/$SCHEME_NAME"
+fi
