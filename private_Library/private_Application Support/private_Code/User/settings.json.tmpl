@@ -1,0 +1,149 @@
+{
+  /* editor */
+  "editor.fontFamily": "'JetBrainsMonoNF-MediumItalic'",
+  "editor.fontWeight": "500",
+  "editor.fontLigatures": true,
+  "editor.fontSize": 12,
+  "editor.renderWhitespace": "none",
+  "editor.cursorBlinking": "expand",
+  "editor.tabSize": 2,
+  "editor.guides.bracketPairs": true,
+  "diffEditor.ignoreTrimWhitespace": false,
+
+  /* theme */
+  "workbench.productIconTheme": "material-product-icons",
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.colorTheme": "GitHub Dark Dimmed",
+  "color-highlight.markRuler": false,
+  "editor.bracketPairColorization.enabled": true,
+  "workbench.colorCustomizations": {
+    "editorBracketHighlight.foreground1": "#FFD700",
+    "editorBracketHighlight.foreground2": "#DA70D6",
+    "editorBracketHighlight.foreground3": "#ff9900",
+    "editorBracketHighlight.foreground4": "#87CEFA",
+    "editorBracketHighlight.foreground5": "#80ffbb",
+    "editorBracketHighlight.foreground6": "#FF628C",
+    "editorBracketHighlight.unexpectedBracket.foreground": "#ff0000",
+
+    // IntelliJ "Github - Dark Dimmed Classic" 에디터 스킴과 맞춘다.
+    "[GitHub Dark Dimmed]": {
+      "editor.lineHighlightBackground": "#282e35",
+      "editorLineNumber.foreground": "#adbac7",
+      "editorLineNumber.activeForeground": "#adbac7",
+      "editorIndentGuide.background1": "#545d68",
+      "editorIndentGuide.activeBackground1": "#545d68",
+      "editorWhitespace.foreground": "#545d68",
+      "editor.findMatchHighlightBackground": "#4f4f82",
+      "editor.findMatchBackground": "#5f5f00",
+      "editorError.foreground": "#ff6767",
+    },
+  },
+  // Kotlin만 IntelliJ Classic 스킴과 맞추고, 다른 언어는 테마 기본값을 따른다.
+  "editor.tokenColorCustomizations": {
+    "[GitHub Dark Dimmed]": {
+      "textMateRules": [
+        {
+          // IntelliJ는 Darcula 기본 메타데이터 색(노란 계열)을 그대로 쓴다.
+          "scope": ["entity.name.type.annotation.kotlin", "entity.name.type.annotation-site.kotlin"],
+          "settings": { "foreground": "#bbb529" },
+        },
+        {
+          // 함수/메서드/생성자 호출과 참조는 파랑 (선언은 테마 기본인 연보라 유지)
+          "scope": ["entity.name.function.call.kotlin", "entity.name.function.reference.kotlin"],
+          "settings": { "foreground": "#6cb6ff" },
+        },
+        {
+          // import 경로는 기본 글자색 (IntelliJ는 패키지 경로에 색을 주지 않는다)
+          "scope": ["entity.name.package.kotlin"],
+          "settings": { "foreground": "#adbac7" },
+        },
+      ],
+    },
+  },
+  "editor.semanticTokenColorCustomizations": {
+    "[GitHub Dark Dimmed]": {
+      "enabled": true,
+      "rules": {
+        "function:kotlin": "#6cb6ff",
+        "function.declaration:kotlin": "#dcbdfb",
+        "variable:kotlin": "#f69d50",
+        "parameter:kotlin": "#f69d50",
+        "property:kotlin": "#f69d50",
+        "enumMember:kotlin": "#f69d50",
+      },
+    },
+  },
+
+  /* terminal */
+  "terminal.explorerKind": "external",
+  "terminal.external.osxExec": "Ghostty.app",
+
+  /* explorer */
+  "explorer.autoReveal": false,
+  "explorer.compactFolders": false,
+
+  /* prettier */
+  "prettier.configPath": "{{ .chezmoi.homeDir }}/workspace/.prettierrc",
+  "editor.formatOnSave": true,
+
+  /* php */
+  "php.validate.enable": false,
+  "php.validate.executablePath": "/opt/homebrew/bin/php",
+  "php.validate.run": "onSave",
+  "intelephense.diagnostics.undefinedTypes": false,
+  "intelephense.diagnostics.undefinedFunctions": false,
+  "intelephense.diagnostics.undefinedConstants": false,
+  "intelephense.diagnostics.undefinedClassConstants": false,
+  "intelephense.diagnostics.undefinedMethods": false,
+  "intelephense.diagnostics.undefinedProperties": false,
+  "intelephense.diagnostics.undefinedVariables": false,
+
+  /* JS, TS */
+  "javascript.format.enable": false,
+  "typescript.format.enable": false,
+
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+
+  "[php]": {
+    "editor.autoIndent": "full",
+    "editor.indentSize": 4,
+    "editor.tabSize": 4,
+  },
+
+  "files.exclude": {
+    "**/.git": false,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+  },
+
+  "workbench.editorAssociations": {
+    "*.ipynb": "jupyter-notebook",
+    "*.zip": "default",
+  },
+
+  "notebook.cellToolbarLocation": {
+    "default": "right",
+    "jupyter-notebook": "left",
+  },
+  "plantuml.render": "PlantUMLServer",
+  "plantuml.server": "https://www.plantuml.com/plantuml",
+  "plantuml.previewAutoUpdate": false,
+  "markdown.preview.scrollPreviewWithEditor": false,
+  "markdown.preview.scrollEditorWithPreview": false,
+  "javascript.preferences.importModuleSpecifier": "non-relative",
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+  "yaml.disableSchemaDetection": [],
+  "docker.extension.enableComposeLanguageServer": false,
+  "files.associations": {
+    "Brewfile*": "ruby",
+  },
+}
