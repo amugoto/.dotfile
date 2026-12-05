@@ -11,6 +11,7 @@ ICON_MODEL=""
 ICON_GIT=""
 ICON_JJ=""
 ICON_PATH=""
+ICON_RESET="󰋚"
 
 # ─────────────────────────────────────────────
 # ANSI Colors (24-bit True Color)
@@ -119,6 +120,9 @@ parsed=$(printf '%s' "$input" | jq -r '
             ""
         end;
 
+    def epoch:
+        if type == "number" then (floor | tostring) else "" end;
+
     [
         (.model.display_name // ""),
         (.effort.level // ""),
@@ -126,13 +130,14 @@ parsed=$(printf '%s' "$input" | jq -r '
         (.context_window.remaining_percentage | percentage),
         (.rate_limits.five_hour.used_percentage | percentage),
         (.rate_limits.seven_day.used_percentage | percentage),
+        (.rate_limits.seven_day.resets_at | epoch),
         (.session_name // ""),
         (.session_id // "")
     ] | join("\u001f")
 ' 2>/dev/null) || exit 0
 
 IFS=$'\x1f' read -r \
-  model effort cwd ctx_left rate5 rate7 session_name session_id <<<"$parsed"
+  model effort cwd ctx_left rate5 rate7 reset7 session_name session_id <<<"$parsed"
 
 # ─────────────────────────────────────────────
 # Model & Effort
@@ -247,6 +252,16 @@ fi
 ctx_part=$(usage_bar "ctx" "$ctx_left" remaining)
 rate5_part=$(usage_bar "5h" "$rate5")
 rate7_part=$(usage_bar "7d" "$rate7")
+
+# 7-day reset time (absolute, local time)
+if [[ "$reset7" =~ ^[0-9]+$ ]]; then
+  reset7_time=$(date -r "$reset7" '+%m/%d %H:%M' 2>/dev/null ||
+    date -d "@$reset7" '+%m/%d %H:%M' 2>/dev/null)
+
+  if [[ -n "$reset7_time" ]]; then
+    rate7_part+=" ${C_DIM}${ICON_RESET} ${reset7_time}${RESET}"
+  fi
+fi
 
 # ─────────────────────────────────────────────
 # Final Output
