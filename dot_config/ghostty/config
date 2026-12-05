@@ -34,6 +34,10 @@ keybind = cmd+left=esc:[H
 keybind = cmd+right=esc:[F
 # macOS IME에서도 Ctrl+A를 Herdr로 전달
 keybind = ctrl+key_a=text:\x01
+# prefix 다음 키 한 번은 한글 IME를 거치지 않고 영문으로 전달
+keybind = chain=activate_key_table_once:herdr
+keybind = herdr/key_z=text:z
+keybind = herdr/unconsumed:catch_all=deactivate_key_table
 keybind = ctrl+key_c=text:\x03
 keybind = ctrl+key_d=text:\x04
 keybind = ctrl+key_e=text:\x05
