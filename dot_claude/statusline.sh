@@ -285,8 +285,12 @@ add "$git_part"
 add "$jj_part"
 add "$path_part"
 add "$session_part"
+
+line1="$output"
+output=""
+
 add "$ctx_part"
 add "$rate5_part"
 add "$rate7_part"
 
-printf '%s\n' "$output"
+printf '%s\n%s\n' "$line1" "$output"
