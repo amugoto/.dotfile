@@ -38,6 +38,9 @@ C_BOOKMARK=$'\033[38;2;251;191;36m'
 # Path
 C_PATH=$'\033[38;2;148;163;184m'
 
+# Session
+C_SESSION=$'\033[38;2;134;239;172m'
+
 # Usage
 C_GREEN=$'\033[38;2;74;222;128m'
 C_YELLOW=$'\033[38;2;250;204;21m'
@@ -122,12 +125,14 @@ parsed=$(printf '%s' "$input" | jq -r '
         (.workspace.current_dir // .cwd // ""),
         (.context_window.remaining_percentage | percentage),
         (.rate_limits.five_hour.used_percentage | percentage),
-        (.rate_limits.seven_day.used_percentage | percentage)
+        (.rate_limits.seven_day.used_percentage | percentage),
+        (.session_name // ""),
+        (.session_id // "")
     ] | join("\u001f")
 ' 2>/dev/null) || exit 0
 
 IFS=$'\x1f' read -r \
-  model effort cwd ctx_left rate5 rate7 <<<"$parsed"
+  model effort cwd ctx_left rate5 rate7 session_name session_id <<<"$parsed"
 
 # ─────────────────────────────────────────────
 # Model & Effort
@@ -221,6 +226,21 @@ if [[ -n "$cwd" ]]; then
 fi
 
 # ─────────────────────────────────────────────
+# Session
+# ─────────────────────────────────────────────
+
+session_part=""
+
+if [[ -n "$session_name" ]]; then
+  session_part="${C_SESSION}${session_name}${RESET}"
+fi
+
+if [[ -n "$session_id" ]]; then
+  [[ -n "$session_part" ]] && session_part+=" "
+  session_part+="${C_DIM}${session_id:0:8}${RESET}"
+fi
+
+# ─────────────────────────────────────────────
 # Context & Rate Limits
 # ─────────────────────────────────────────────
 
@@ -249,6 +269,7 @@ add "$model_part"
 add "$git_part"
 add "$jj_part"
 add "$path_part"
+add "$session_part"
 add "$ctx_part"
 add "$rate5_part"
 add "$rate7_part"
