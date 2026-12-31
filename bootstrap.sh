@@ -2,7 +2,7 @@
 
 # Fresh macOS usage:
 #   curl -fsSL \
-#     https://raw.githubusercontent.com/amugoto/.dotfile/config-nushell/bootstrap.sh \
+#     https://raw.githubusercontent.com/amugoto/.dotfile/main/bootstrap.sh \
 #     -o /tmp/dotfiles-bootstrap.sh
 #   /bin/bash /tmp/dotfiles-bootstrap.sh
 
@@ -10,7 +10,7 @@ set -Eeuo pipefail
 
 readonly SOURCE_DIR="$HOME/.dotfiles"
 readonly REPOSITORY="https://github.com/amugoto/.dotfile.git"
-readonly BRANCH="config-nushell"
+readonly BRANCH="main"
 readonly BREW_BIN="/opt/homebrew/bin/brew"
 
 CURRENT_STEP="초기화"

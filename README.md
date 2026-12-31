@@ -2,7 +2,7 @@
 
 ```sh
 curl -fsSL \
-  https://raw.githubusercontent.com/amugoto/.dotfile/config-nushell/bootstrap.sh \
+  https://raw.githubusercontent.com/amugoto/.dotfile/main/bootstrap.sh \
   -o /tmp/dotfiles-bootstrap.sh
 /bin/bash /tmp/dotfiles-bootstrap.sh
 ```
